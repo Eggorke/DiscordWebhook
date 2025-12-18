@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Discord Webhook</title>
+  <style>
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		background: #1e1e1e;
+		color: #fff;
+		font-family: Arial, sans-serif;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 100vh;
+	}
+
+	form {
+		background: #2b2b2b;
+		padding: 20px;
+		border-radius: 8px;
+		width: 320px;
+	}
+
+	input, button {
+		width: 100%;
+		padding: 10px;
+		margin-top: 10px;
+		border-radius: 4px;
+		border: none;
+		font-size: 14px;
+		box-sizing: border-box;
+	}
+
+	button {
+		background: #5865F2;
+		color: white;
+		cursor: pointer;
+	}
+
+	button:hover {
+		background: #4752c4;
+	}
+	</style>
+</head>
+<body>
+
+<form id="form">
+  <input
+    id="text"
+    type="text"
+    placeholder="ПИШИ ЧО КОГО"
+    required
+  />
+  <button type="submit">Отправить</button>
+</form>
+
+<script>
+  const WEBHOOK_URL = "https://discord.com/api/webhooks/1280923119443382449/UQJR4nj94bbLysU--6d7ijf0eCjDcO-UfpLQ378AuAlCGufpE7AYbQznutJzwaaY6iiD";
+
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const text = document.getElementById("text").value;
+
+    const payload = {
+      username: "Чесночный вайб",
+      avatar_url: "https://t3.ftcdn.net/jpg/06/95/84/12/360_F_695841244_ahT1GEYsQjjomgyiDUjAlOLfpRD5fjso.jpg",
+      content: text
+    };
+
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    document.getElementById("text").value = "";
+    alert("Отправлено 💥");
+  });
+</script>
+
+</body>
+</html>
